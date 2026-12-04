@@ -1,0 +1,255 @@
+/* ================= SECTION ================= */
+.int-spec-section {
+  background: #f5f5f5;
+  padding: 1px 60px 120px; 
+}
+
+/* ================= TITLE WRAPPER ================= */
+.int-spec-wrapper {
+  max-width: 1216px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ================= TITLE ================= */
+.int-spec-section h2 {
+  font-size: 38px;                 /* 🔥 bigger like figma */
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+  color: #000000;                  /* ✅ FIX: BLACK */
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+/* 🔥 UNDERLINE */
+.int-spec-section h2::after {
+  content: "";
+  width: 80px;
+  height: 4px;
+  background: #f5a623;
+
+  display: block;
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+/* ================= GRID ================= */
+.int-spec-grid {
+  max-width: 1216px;
+  margin: 60px auto 0;
+
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+/* ================= GRID LAYOUT ================= */
+.int-spec-card:nth-child(1) { grid-column: span 8; }
+.int-spec-card:nth-child(2) { grid-column: span 4; }
+.int-spec-card:nth-child(3) { grid-column: span 4; }
+.int-spec-card:nth-child(4) { grid-column: span 8; }
+
+/* ================= CARD ================= */
+.int-spec-card {
+  position: relative;
+  height: 300px;
+  border-radius: 16px;
+  overflow: hidden;
+
+  background-size: cover;
+  background-position: center;
+
+  /* 🔥 ENTRY ANIMATION */
+  opacity: 0;
+  transform: translateY(40px);
+  animation: intSpecFade 0.8s ease forwards;
+
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* STAGGER */
+.int-spec-card:nth-child(1) { animation-delay: 0.2s; }
+.int-spec-card:nth-child(2) { animation-delay: 0.4s; }
+.int-spec-card:nth-child(3) { animation-delay: 0.6s; }
+.int-spec-card:nth-child(4) { animation-delay: 0.8s; }
+
+/* ENTRY KEYFRAME */
+@keyframes intSpecFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= SOFT OVERLAY ================= */
+.int-spec-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(5, 30, 60, 0.75) 0%,   /* 🔥 reduced from 0.95 → 0.75 */
+    rgba(5, 30, 60, 0.55) 30%,
+    rgba(5, 30, 60, 0.25) 60%,
+    rgba(5, 30, 60, 0.08) 80%,
+    rgba(5, 30, 60, 0) 100%
+  );
+
+  z-index: 1;
+}
+.int-spec-card:hover .int-spec-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(5, 30, 60, 1),
+    rgba(5, 30, 60, 0.8),
+    rgba(5, 30, 60, 0.3),
+    transparent
+  );
+}
+/* ================= TEXT ================= */
+.int-spec-content {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+
+  color: #ffffff;
+  z-index: 2;
+
+  max-width: 320px;
+  transition: transform 0.4s ease;
+}
+
+/* TITLE */
+.int-spec-content h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+/* DESC */
+.int-spec-content p {
+  font-size: 15px;
+  line-height: 1.4;
+  color: #ffffff;
+}
+
+/* ================= HOVER EFFECT ================= */
+.int-spec-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* TEXT LIFT */
+.int-spec-card:hover .int-spec-content {
+  transform: translateY(-6px);
+}
+
+/* =========================================
+   📱 MOBILE RESPONSIVE
+   ========================================= */
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .int-spec-section {
+    padding: 80px 40px;
+  }
+
+  .int-spec-section h2 {
+    font-size: 36px;
+  }
+
+  /* 2 COLUMN GRID */
+  .int-spec-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* RESET GRID POSITIONS */
+  .int-spec-card:nth-child(1),
+  .int-spec-card:nth-child(2),
+  .int-spec-card:nth-child(3),
+  .int-spec-card:nth-child(4) {
+    grid-column: auto;
+  }
+
+  .int-spec-card {
+    height: 260px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  .int-spec-section {
+    padding: 60px 16px;
+  }
+
+  .int-spec-section h2 {
+    font-size: 26px;
+  }
+
+  /* 🔥 SINGLE COLUMN STACK */
+  .int-spec-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  /* remove forced layout */
+  .int-spec-card:nth-child(1),
+  .int-spec-card:nth-child(2),
+  .int-spec-card:nth-child(3),
+  .int-spec-card:nth-child(4) {
+    grid-column: auto;
+  }
+
+  .int-spec-card {
+    height: 220px;
+    border-radius: 12px;
+  }
+
+  /* TEXT ALWAYS VISIBLE */
+  .int-spec-content {
+    max-width: 100%;
+    padding-right: 10px;
+  }
+
+  .int-spec-content h3 {
+    font-size: 18px;
+  }
+
+  .int-spec-content p {
+    font-size: 14px;
+  }
+
+  /* disable hover on mobile */
+  .int-spec-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .int-spec-card:hover .int-spec-content {
+    transform: none;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+
+  .int-spec-section h2 {
+    font-size: 22px;
+  }
+
+  .int-spec-card {
+    height: 200px;
+  }
+
+  .int-spec-content h3 {
+    font-size: 16px;
+  }
+
+  .int-spec-content p {
+    font-size: 13px;
+  }
+}

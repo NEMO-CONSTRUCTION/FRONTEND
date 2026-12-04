@@ -1,0 +1,323 @@
+.process {
+  position: relative;
+  background: linear-gradient(135deg, #062540, #021a2f);
+  padding: 70px 0;
+  overflow: hidden;
+}
+/* GLOW EFFECT */
+
+.process::after {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+
+  width: 250px;
+  height: 250px;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.15),
+    transparent 70%
+  );
+
+  filter: blur(80px);
+  pointer-events: none;
+}
+.process::before {
+  content: "";
+  position: absolute;
+  bottom: -80px;
+  left: -80px;
+
+  width: 250px;
+  height: 250px;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.12),
+    transparent 70%
+  );
+
+  filter: blur(80px);
+  pointer-events: none;
+}
+/* CONTAINER */
+.process-container {
+  max-width: 1140px;
+  margin: auto;
+  padding: 0 20px;
+  color: #fff;
+}
+
+/* HEADING */
+.process h2 {
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* LEFT BAR */
+.bar {
+  width: 4px;
+  height: 24px;
+  background: #f5a623;
+  display: inline-block;
+}
+
+/* ROW */
+.process-row {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+
+/* STEP */
+.step {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 0.8s ease forwards;
+  width: 150px;
+}
+
+.step:nth-child(1) { animation-delay: 0.2s; }
+.step:nth-child(2) { animation-delay: 0.4s; }
+.step:nth-child(3) { animation-delay: 0.6s; }
+.step:nth-child(4) { animation-delay: 0.8s; }
+.step:nth-child(5) { animation-delay: 1s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* NUMBER */
+.step h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+  opacity: 0.9;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* TITLE */
+.step h4 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* DESC */
+.step p {
+  font-size: 15px;
+  color: #fff;
+  line-height: 1.6;
+  font-weight: 300;
+  margin-top: 20px;
+  font-style: normal;
+}
+
+/* VERTICAL LINE */
+.step::after {
+  content: "";
+  position: absolute;
+  right: -20px;
+
+  top: 20px;           /* add top space */
+  bottom: 20px;        /* add bottom space */
+
+  width: 1px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.step:last-child::after {
+  display: none;
+}
+/* =========================
+   EXTRA ANIMATION (ADD ONLY)
+========================= */
+
+/* Smooth fade upgrade (keeps your original fadeUp but enhances it) */
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* STEP HOVER (no layout break) */
+.step {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.step:hover {
+  transform: translateY(-8px);
+}
+
+/* NUMBER GLOW */
+.step h1 {
+  animation: numberGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes numberGlow {
+  0% {
+    text-shadow: 0 0 0px rgba(255,255,255,0.2);
+  }
+  100% {
+    text-shadow: 0 0 14px rgba(255,255,255,0.5);
+  }
+}
+
+/* HOVER COLOR EFFECT */
+.step:hover h1 {
+  color: #f5a623;
+  text-shadow: 0 0 10px rgba(245,166,35,0.6);
+}
+
+/* VERTICAL LINE FLOW ANIMATION */
+.step::after {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255,255,255,0.4),
+    transparent
+  );
+  background-size: 100% 200%;
+  animation: lineMove 3s linear infinite;
+}
+
+@keyframes lineMove {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 200%;
+  }
+}
+/* =========================================
+   📱 MOBILE RESPONSIVE
+   ========================================= */
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .process {
+    padding: 80px 0;
+  }
+
+  .process h2 {
+    font-size: 30px;
+    margin-bottom: 50px;
+  }
+
+  .step {
+    width: 120px;
+  }
+
+  .step h1 {
+    font-size: 38px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  .process {
+    padding: 60px 0;
+  }
+
+  .process-container {
+    padding: 0 16px;
+  }
+
+  .process h2 {
+    font-size: 24px;
+    margin-bottom: 40px;
+  }
+
+  /* 🔥 CHANGE TO VERTICAL TIMELINE */
+  .process-row {
+    flex-direction: column;
+    gap: 40px;
+    position: relative;
+  }
+
+  /* LEFT LINE */
+  .process-row::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  .step {
+    width: 100%;
+    padding-left: 30px;
+    position: relative;
+  }
+
+  /* REMOVE OLD RIGHT LINE */
+  .step::after {
+    display: none;
+  }
+
+  /* DOT */
+  .step::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 12px;
+    width: 12px;
+    height: 12px;
+    background: #f5a623;
+    border-radius: 50%;
+  }
+
+  .step h1 {
+    font-size: 32px;
+  }
+
+  .step h4 {
+    font-size: 14px;
+  }
+
+  .step p {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  /* disable hover on mobile */
+  .step:hover {
+    transform: none;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+  .process h2 {
+    font-size: 20px;
+  }
+
+  .step h1 {
+    font-size: 26px;
+  }
+
+  .step p {
+    font-size: 13px;
+  }
+}

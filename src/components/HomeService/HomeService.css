@@ -1,0 +1,308 @@
+/* ================= GLOBAL ================= */
+* {
+  box-sizing: border-box;
+}
+
+/* ================= SERVICES ================= */
+.services {
+  background: linear-gradient(135deg, #2f5d8a, #3f6f9e);
+  padding: 100px 0;
+  color: #fff;
+}
+
+/* ================= TITLE ================= */
+.services-title {
+  text-align: center;
+  font-size: 42px;
+  margin-bottom: 60px;
+  font-weight: 700;
+}
+
+.services-title::after {
+  content: "";
+  width: 60px;
+  height: 3px;
+  background: #f5a623;
+  display: block;
+  margin: 10px auto 0;
+}
+
+/* ================= CONTAINER ================= */
+.services-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 80px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+/* ================= LEFT SIDE ================= */
+.services-left {
+  width: 575px;
+  height: 821px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ================= RIGHT SIDE ================= */
+.services-right {
+  width: 575px;
+  height: 801px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= CARD ================= */
+.service-card {
+  width: 100%;
+  height: 390px;
+
+  border-radius: 54px;
+  overflow: hidden;
+  position: relative;
+
+  /* 🔥 START ANIMATION */
+  opacity: 0;
+  transform: translateY(200px) scale(0.6) rotate(-15deg);
+  filter: blur(10px);
+
+  transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+  box-shadow: 
+    0 30px 80px rgba(0,0,0,0.25),
+    0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* RIGHT BIG CARD */
+.service-card.big {
+  height: 591px;
+  transform: translateY(200px) scale(0.6) rotate(15deg);
+}
+
+/* ================= FINAL STATE ================= */
+.service-card.show {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(0deg);
+  filter: blur(0);
+}
+
+/* ================= STAGGER ================= */
+.services-left .service-card:nth-child(1) {
+  transition-delay: 0.2s;
+}
+
+.services-left .service-card:nth-child(2) {
+  transition-delay: 0.5s;
+}
+
+.service-card.big {
+  transition-delay: 0.35s;
+}
+
+/* ================= BACKGROUND ================= */
+.service-bg {
+  position: absolute;
+  inset: 0;
+
+  background-size: cover;
+  background-position: center;
+
+  transition: transform 0.6s ease;
+}
+
+/* ================= OVERLAY ================= */
+.overlay {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  padding: 60px 30px 30px;
+  text-align: center;
+
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.25),
+    rgba(0,0,0,0.75)
+  );
+}
+
+/* ================= RIGHT CARD CENTER ================= */
+.service-card.big .overlay {
+  justify-content: center;
+  padding-top: 0;
+}
+
+/* ================= ICON ================= */
+.icon-circle {
+  width: 80px;
+  height: 80px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 20px;
+}
+
+.icon-circle img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+/* ================= TEXT ================= */
+.overlay h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.overlay p {
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 85%;
+  margin-bottom: 12px;
+}
+
+/* ================= LEARN MORE ================= */
+.overlay span {
+  font-size: 14px;
+  color: #f5a623;
+  cursor: pointer;
+  font-weight: 500;
+
+  text-decoration: underline;          /* ✅ simple underline */
+  text-decoration-color: #f5a623;      /* ✅ yellow color */
+  text-underline-offset: 4px;          /* ✅ spacing like Figma */
+}
+/* YELLOW UNDERLINE */
+.overlay span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+
+  width: 0;
+  height: 2px;
+
+  background: #f5a623;
+
+  transition: width 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.overlay span:hover::after {
+  width: 100%;
+}
+
+/* ================= HOVER ================= */
+.service-card:hover .service-bg {
+  transform: scale(1.05);
+}
+
+.service-card:hover {
+  transform: translateY(-10px) scale(1.03);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .services-container {
+    flex-direction: column;
+    padding: 0 20px;
+  }
+
+  .services-left,
+  .services-right {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+  }
+
+  .services-left {
+    gap: 25px;
+  }
+
+  .service-card {
+    height: 260px;
+  }
+
+  .service-card.big {
+    height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .services {
+    padding: 70px 0;
+  }
+
+  .services-title {
+    font-size: 28px;
+  }
+
+  .overlay {
+    padding: 40px 20px 20px;
+  }
+
+  .overlay h3 {
+    font-size: 18px;
+  }
+
+  .overlay p {
+    font-size: 13px;
+  }
+
+  .icon-circle {
+    width: 60px;
+    height: 60px;
+  }
+
+  .icon-circle img {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .services-title {
+    font-size: 24px;
+  }
+
+  .service-card {
+    height: 200px;
+  }
+
+  .service-card.big {
+    height: 260px;
+  }
+}
+/* ================= EXTRA SERVICES (added from the admin panel) ================= */
+.services-extra {
+  max-width: 1440px;
+  margin: 40px auto 0;
+  padding: 0 80px;
+  display: grid;
+  grid-template-columns: repeat(2, 575px);
+  justify-content: center;
+  gap: 40px;
+}
+
+@media (max-width: 1024px) {
+  .services-extra {
+    grid-template-columns: minmax(0, 500px);
+    padding: 0 20px;
+    gap: 25px;
+    margin-top: 25px;
+  }
+}

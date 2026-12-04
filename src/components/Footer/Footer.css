@@ -1,0 +1,206 @@
+/* ================= FOOTER ================= */
+.footer {
+  background: #fff;
+  padding: 60px 0;
+}
+
+/* ================= CONTAINER ================= */
+.footer-container {
+  max-width: 1340px;
+  margin: auto;
+  padding: 0 40px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 60px;
+
+  flex-wrap: wrap; /* 🔥 IMPORTANT */
+}
+
+/* ================= BRAND ================= */
+.footer-brand {
+  flex: 1 1 260px; /* 🔥 flexible */
+  max-width: 320px;
+}
+
+.footer-brand img {
+  width: 180px;
+  margin-bottom: 15px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: black;
+}
+
+/* ================= SOCIAL ICONS ================= */
+.footer-socials {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.social {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 16px;
+  color: #fff;
+
+  transition: 0.3s ease;
+}
+
+.social:hover {
+  transform: translateY(-3px) scale(1.1);
+}
+
+/* BRAND COLORS */
+.instagram {
+  background: radial-gradient(circle at 30% 30%, #feda75, #d62976, #962fbf);
+}
+.facebook { background: #1877f2; }
+.linkedin { background: #0a66c2; }
+.youtube { background: #ff0000; }
+
+/* ================= COLUMN ================= */
+.footer-column {
+  flex: 1 1 180px; /* 🔥 flexible columns */
+  min-width: 160px;
+}
+
+.footer-column h4 {
+  font-size: 18px;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.footer-column h4::before {
+  content: "";
+  width: 3px;
+  height: 18px;
+  background: #f5a623;
+  position: absolute;
+  left: -10px;
+  top: 2px;
+}
+
+/* ================= LINKS ================= */
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column li {
+  margin-bottom: 10px;
+}
+
+.footer-column a {
+  text-decoration: none;
+  color: black;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.footer-column a:hover {
+  color: #f5a623;
+}
+
+/* ================= CONTACT ================= */
+.contact-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+  font-size: 14px;
+}
+
+.contact-icon {
+  font-size: 18px;
+  color: #f5a623;
+  margin-top: 3px;
+}
+
+/* =========================================================
+   📱 TABLET (≤1024px)
+========================================================= */
+@media (max-width: 1024px) {
+
+  .footer-container {
+    gap: 40px;
+  }
+
+  .footer-brand {
+    max-width: 100%;
+  }
+}
+
+/* =========================================================
+   📱 MOBILE (≤768px)
+========================================================= */
+@media (max-width: 768px) {
+
+  .footer-container {
+    flex-direction: column;
+    align-items: flex-start;   /* 🔥 LEFT ALIGN */
+    text-align: left;          /* 🔥 TEXT LEFT */
+    gap: 30px;
+    padding: 0 20px;
+  }
+
+  /* BRAND */
+  .footer-brand {
+    text-align: left;
+    width: 100%;
+  }
+
+  .footer-socials {
+    justify-content: flex-start; /* 🔥 LEFT */
+  }
+
+  /* ALL COLUMNS */
+  .footer-column {
+    width: 100%;
+    text-align: left;
+  }
+
+  /* REMOVE CENTER STYLES IF ANY */
+  .footer-column h4::before {
+    left: 0;   /* adjust line properly */
+  }
+
+  /* CONTACT */
+  .contact-item {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+/* =========================================================
+   📱 SMALL MOBILE (≤480px)
+========================================================= */
+@media (max-width: 480px) {
+
+  .footer-brand img {
+    width: 150px;
+  }
+
+  .social {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .footer-column a {
+    font-size: 13px;
+  }
+
+  .contact-item {
+    font-size: 13px;
+  }
+}

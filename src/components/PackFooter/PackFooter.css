@@ -1,0 +1,85 @@
+/* FOOTER */
+.footer {
+  background: #fff;
+  padding: 50px 0;
+}
+
+/* CONTAINER */
+.footer-container {
+  max-width: 1340px;
+  margin: auto;
+  padding: 0 50px;
+
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* BRAND */
+.footer-brand {
+  width: 260px;
+}
+
+.footer-brand img {
+  width: 140px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.footer-brand p {
+  font-size: 16px;
+
+  margin: 10px 0;
+}
+
+/* SOCIAL */
+.footer-socials {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-socials img {
+  width: 25px;
+  height: 25px;
+}
+
+/* COLUMN */
+.footer-column h4 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #000;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  line-height: 1.5;
+}
+
+.footer-column li {
+  margin-bottom: 10px;
+}
+
+.footer-column a {
+  text-decoration: none;
+  color: #000;
+}
+
+/* CONTACT */
+.contact-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px; 
+  color: #000;
+}
+
+.contact-item img {
+  width: 18px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,169 @@
+/* ================= ABOUT SECTION ================= */
+.about-section {
+  padding: 100px 0;
+  background: #fff;
+}
+
+/* ================= CONTAINER ================= */
+.about-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ================= LEFT ================= */
+.about-left {
+  width: 100%;
+  max-width: 550px;
+  position: relative;
+}
+
+.about-left img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ================= BADGE ================= */
+.about-badge {
+  position: absolute;
+  bottom: -15px;
+  right: 10px;
+
+  background: #ffffff;
+  padding: 16px 20px;
+  border-radius: 14px;
+
+  box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+  border-left: 4px solid #f5a623;
+}
+
+.about-badge h3 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.about-badge p {
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ================= RIGHT ================= */
+.about-right {
+  width: 100%;
+  max-width: 550px;
+}
+
+/* LABEL */
+.about-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f5a623;
+  letter-spacing: 1px;
+}
+
+/* HEADING */
+.about-right h2 {
+  font-size: 48px;
+  font-weight: 600;
+  margin: 10px 0 15px;
+}
+
+/* TEXT */
+.about-right p {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+/* ================= LIST ================= */
+.about-right ul {
+  margin-top: 30px;
+  padding: 0;
+  list-style: none;
+}
+
+.about-right li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  margin-bottom: 22px;
+
+  font-size: 20px;
+  font-weight: 600;
+  color: #0A2540;
+}
+
+/* ================= ICON ================= */
+.about-icon {
+  position: relative;
+
+  width: 50px;
+  height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+}
+
+/* ICON IMAGE */
+.about-icon img {
+  width: 45px;
+  height: 45px;
+  z-index: 2;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .about-container {
+    flex-direction: column-reverse;
+    gap: 50px;
+  }
+
+  .about-right h2 {
+    font-size: 36px;
+  }
+
+  .about-right li {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    padding: 60px 20px;
+  }
+
+  .about-left img {
+    height: 300px;
+  }
+
+  .about-right h2 {
+    font-size: 30px;
+  }
+
+  .about-right p {
+    font-size: 15px;
+  }
+
+  .about-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .about-icon img {
+    width: 22px;
+    height: 22px;
+  }
+}

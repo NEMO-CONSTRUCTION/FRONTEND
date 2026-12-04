@@ -1,0 +1,71 @@
+/* ===== GLOBAL DESIGN SYSTEM ===== */
+
+:root {
+  /* Fonts */
+  --font-inter: 'Inter', sans-serif;
+  --font-jakarta: 'Plus Jakarta Sans', sans-serif;
+
+  /* Colors */
+  --clr-primary: #FCAF47;
+  --clr-dark-navy: #001C37;
+  --clr-text-secondary: #6B7280;
+}
+
+/* Default font */
+/*body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-inter);
+  background: #fff;
+}*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: var(--font-inter);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* ===== GLOBAL CTA LAYERED STYLE ===== */
+.cta,
+.cta-section {
+  background: #000 !important;
+  padding: 80px 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.cta-box {
+  background: linear-gradient(120deg, #f5a623 0%, #efb02f 100%) !important;
+  border: 2px solid #000;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== GLOBAL HERO CONTENT STYLE ===== */
+.hero-content,
+.hero-center,
+.commercial-hero-content,
+.cta-left {
+  text-align: center !important;
+}
+
+.hero-content > *,
+.hero-center > *,
+.commercial-hero-content > * {
+  margin-bottom: 20px;
+}
+
+/*===about ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}

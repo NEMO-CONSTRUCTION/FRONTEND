@@ -1,0 +1,138 @@
+/* SECTION */
+.int-portfolio {
+  width: 100%;
+  padding: 80px 0;
+  text-align: center;
+}
+
+/* TITLE */
+.int-portfolio-title {
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 50px;
+  color: #001C37;
+  font-family: var(--font-inter);
+}
+
+/* SLIDER */
+.int-portfolio-slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* TRACK */
+.int-portfolio-track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+
+  animation: intScroll 20s linear infinite;
+}
+
+/* PAUSE ON HOVER */
+.int-portfolio-slider:hover .int-portfolio-track {
+  animation-play-state: paused;
+}
+
+/* CARD */
+.int-portfolio-card {
+  width: 280px;
+  height: 300px;
+  border-radius: 20px;
+  overflow: hidden;
+
+  flex-shrink: 0;
+
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* IMAGE */
+.int-portfolio-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* HOVER */
+.int-portfolio-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+/* ANIMATION */
+@keyframes intScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================
+   📱 MOBILE RESPONSIVE
+   ========================================= */
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .int-portfolio {
+    padding: 60px 0;
+  }
+
+  .int-portfolio-title {
+    font-size: 30px;
+    margin-bottom: 40px;
+  }
+
+  .int-portfolio-card {
+    width: 240px;
+    height: 260px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .int-portfolio {
+    padding: 50px 16px;
+  }
+
+  .int-portfolio-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+
+  .int-portfolio-track {
+    gap: 16px;
+    animation-duration: 25s; /* smoother scroll */
+  }
+
+  .int-portfolio-card {
+    width: 200px;
+    height: 220px;
+    border-radius: 14px;
+  }
+
+  /* disable hover lift on touch devices */
+  .int-portfolio-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+  .int-portfolio-title {
+    font-size: 20px;
+  }
+
+  .int-portfolio-track {
+    gap: 12px;
+    animation-duration: 30s;
+  }
+
+  .int-portfolio-card {
+    width: 160px;
+    height: 180px;
+    border-radius: 12px;
+  }
+}

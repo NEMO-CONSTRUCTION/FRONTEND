@@ -1,0 +1,176 @@
+/* ================= SECTION ================= */
+.packCtaSection {
+  width: 100%;
+  background: #ffffff;
+  padding: 80px 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ================= CTA BOX ================= */
+.packCtaBox {
+  width: 1120px;
+  max-width: 90%;
+
+  background: #f6a545;
+  border-radius: 20px;
+
+  padding: 80px 40px;
+
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* LIGHT CIRCLE EFFECT */
+.packCtaBox::after {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 200px;
+  height: 200px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+}
+
+/* ================= TITLE ================= */
+.packCtaTitle {
+  font-family: "Inter", sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+/* ================= DESCRIPTION ================= */
+.packCtaDesc {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  color: #fff8e6;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+/* ================= BUTTON ================= */
+.packCtaBtn {
+  background: #0f2a44;
+  color: #ffffff;
+
+  border-radius: 40px;
+  padding: 12px 26px;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.packCtaBtn:hover {
+  background: #0c2238;
+  transform: translateY(-2px);
+}
+
+/* ================= 🔥 LONG CENTER LINE ================= */
+.packDivider {
+  width: 75%;           /* 🔥 responsive width */
+  max-width: 1440px;     /* 🔥 max length */
+  height: 1px;
+
+   border: 1px solid;
+  border-image-source: linear-gradient(
+    90deg,
+    #ffffff 0%,
+    #000000 50%,
+    #ffffff 100%
+  );
+  border-image-slice: 1;
+
+  margin: 40px auto 0;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .packCtaSection {
+    padding: 60px 20px;
+  }
+
+  .packCtaBox {
+    padding: 60px 30px;
+  }
+
+  .packCtaTitle {
+    font-size: 26px;
+  }
+
+  .packCtaDesc {
+    font-size: 13px;
+  }
+
+  .packDivider {
+    width: 60%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .packCtaSection {
+    padding: 50px 16px;
+  }
+
+  .packCtaBox {
+    padding: 40px 20px;
+    border-radius: 16px;
+  }
+
+  .packCtaTitle {
+    font-size: 20px;
+  }
+
+  .packCtaDesc {
+    font-size: 12px;
+  }
+
+  .packCtaBtn {
+    font-size: 12px;
+    padding: 10px 22px;
+  }
+
+  .packDivider {
+    width: 70%;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 479px) {
+  .packCtaSection {
+    padding: 30px 12px;
+  }
+
+  .packCtaBox {
+    padding: 30px 15px;
+  }
+
+  .packCtaTitle {
+    font-size: 18px;
+  }
+
+  .packCtaDesc {
+    font-size: 11px;
+  }
+
+  .packCtaBtn {
+    font-size: 11px;
+    padding: 9px 20px;
+  }
+
+  .packDivider {
+    width: 80%;
+  }
+}

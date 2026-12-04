@@ -1,0 +1,118 @@
+/* ================= SECTION ================= */
+.home-stats {
+  background: #0b2a45;
+  padding: 60px 0;   /* 🔥 increased height like figma */
+}
+
+/* ================= CONTAINER ================= */
+.home-stats__container {
+  max-width: 1440px;   /* 🔥 IMPORTANT (figma width) */
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 80px;   /* 🔥 spacing like figma */
+}
+
+/* ================= ITEM ================= */
+.home-stats__item {
+  flex: 1;
+  text-align: center;
+}
+
+/* NUMBER */
+.home-stats__item h3 {
+  font-size: 36px;   /* 🔥 bigger like figma */
+  font-weight: 700;
+  color: #f5a623;
+
+  margin-bottom: 10px;
+}
+
+/* LABEL */
+.home-stats__item p {
+  font-size: 13px;   /* 🔥 slightly bigger */
+  letter-spacing: 2px; /* 🔥 spaced text */
+  font-weight: 500;
+
+  color: #cbd5e1;
+}
+
+/* ================= DIVIDER ================= */
+.home-stats__divider {
+  width: 1px;
+  height: 50px;   /* 🔥 taller line */
+  background: rgba(255,255,255,0.25);
+}
+
+/* ========================================================= */
+/* ================= RESPONSIVE ============================= */
+/* ========================================================= */
+
+/* 🔵 TABLET (1024px and below) */
+@media (max-width: 1024px) {
+
+  .home-stats__container {
+    padding: 0 40px;   /* reduce side spacing */
+  }
+
+  .home-stats__item h3 {
+    font-size: 30px;
+  }
+
+  .home-stats__item p {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+  }
+
+  .home-stats__divider {
+    height: 40px;
+  }
+}
+
+/* 🟢 MOBILE (768px and below) */
+@media (max-width: 768px) {
+
+  .home-stats {
+    padding: 40px 0;
+  }
+
+  .home-stats__container {
+    flex-direction: column;   /* 🔥 stack items */
+    gap: 25px;
+    padding: 0 20px;
+  }
+
+  .home-stats__item {
+    width: 100%;
+  }
+
+  .home-stats__item h3 {
+    font-size: 26px;
+  }
+
+  .home-stats__item p {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+  }
+
+  /* REMOVE vertical divider */
+  .home-stats__divider {
+    display: none;
+  }
+}
+
+/* 🔴 SMALL MOBILE (480px and below) */
+@media (max-width: 480px) {
+
+  .home-stats__item h3 {
+    font-size: 22px;
+  }
+
+  .home-stats__item p {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}

@@ -1,0 +1,286 @@
+.services-page {
+  min-height: 100vh;
+  padding: 60px 24px;
+  background: #f9f9f9;
+}
+
+.services-hero {
+  text-align: center;
+  margin-bottom: 80px;
+  padding: 80px 40px;
+  background: linear-gradient(135deg, #2f5d8a, #3f6f9e);
+  color: white;
+  border-radius: 20px;
+}
+
+.services-hero h1 {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  letter-spacing: -1px;
+}
+
+.services-hero p {
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto;
+  opacity: 0.95;
+  line-height: 1.6;
+}
+
+.services-grid {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  padding: 40px 0;
+}
+
+.service-item {
+  text-decoration: none;
+  color: inherit;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.service-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.service-image {
+  width: 100%;
+  height: 220px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.service-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  transition: background 0.3s ease;
+}
+
+.service-item:hover .service-image::after {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.service-content {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+
+
+.service-content h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #001c37;
+}
+
+.service-content p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #666;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.learn-more {
+  font-size: 14px;
+  color: #f5a623;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.service-item:hover .learn-more {
+  color: #001c37;
+}
+
+/* Responsive - Laptop (1024px and up) */
+@media (min-width: 1024px) {
+  .services-page {
+    padding: 80px 40px;
+  }
+
+  .services-hero {
+    padding: 100px 60px;
+  }
+
+  .services-grid {
+    gap: 50px;
+  }
+}
+
+/* Responsive - Tablet (768px to 1023px) */
+@media (max-width: 1023px) {
+  .services-page {
+    padding: 50px 20px;
+  }
+
+  .services-hero {
+    margin-bottom: 60px;
+    padding: 60px 30px;
+    border-radius: 16px;
+  }
+
+  .services-hero h1 {
+    font-size: 40px;
+    margin-bottom: 12px;
+  }
+
+  .services-hero p {
+    font-size: 16px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    padding: 30px 0;
+  }
+
+  .service-item {
+    border-radius: 12px;
+  }
+
+  .service-image {
+    height: 200px;
+  }
+
+  .service-content {
+    padding: 24px;
+  }
+
+  .service-content h3 {
+    font-size: 20px;
+  }
+
+  .service-content p {
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .learn-more {
+    font-size: 13px;
+  }
+}
+
+/* Responsive - Mobile (480px to 767px) */
+@media (max-width: 767px) {
+  .services-page {
+    padding: 40px 16px;
+    min-height: auto;
+  }
+
+  .services-hero {
+    margin-bottom: 50px;
+    padding: 50px 20px;
+    border-radius: 12px;
+  }
+
+  .services-hero h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+
+  .services-hero p {
+    font-size: 14px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 0;
+  }
+
+  .service-item {
+    border-radius: 10px;
+  }
+
+  .service-image {
+    height: 180px;
+  }
+
+  .service-item:hover {
+    transform: translateY(-4px);
+  }
+
+  .service-content {
+    padding: 20px;
+  }
+
+  .service-content h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .service-content p {
+    font-size: 13px;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .learn-more {
+    font-size: 12px;
+  }
+}
+
+/* Responsive - Small Mobile (below 480px) */
+@media (max-width: 479px) {
+  .services-page {
+    padding: 30px 12px;
+  }
+
+  .services-hero {
+    margin-bottom: 40px;
+    padding: 40px 16px;
+  }
+
+  .services-hero h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+
+  .services-hero p {
+    font-size: 13px;
+  }
+
+  .services-grid {
+    gap: 16px;
+  }
+
+  .service-image {
+    height: 160px;
+  }
+
+  .service-content {
+    padding: 16px;
+  }
+
+  .service-content h3 {
+    font-size: 16px;
+  }
+
+  .service-content p {
+    font-size: 12px;
+  }
+
+  .learn-more {
+    font-size: 11px;
+  }
+}

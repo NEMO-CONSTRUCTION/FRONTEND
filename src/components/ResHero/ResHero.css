@@ -1,0 +1,261 @@
+/* ── SECTION ── */
+.reshero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 820px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── SLIDES ── */
+.reshero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  z-index: 0;
+}
+
+.reshero-slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* ── OVERLAY ── */
+.reshero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(92, 92, 92, 0.8) 0%,
+    rgba(15, 33, 50, 0.8) 63.46%
+  );
+}
+
+/* ── CENTER CONTENT ── */
+.reshero-center {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 860px;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 200px;
+
+  transform: scale(1.4);
+  opacity: 0;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease;
+}
+
+.reshero-center.show {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* ── TAG ── */
+.reshero-tag {
+  font-size: 16px;
+  font-weight: 600;
+  color: #FCAF47;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+/* ── HEADING ── */
+.reshero-heading {
+  font-size: 72px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.1;
+  text-align: center;
+  margin-bottom: 20px;
+  white-space: nowrap;
+}
+
+.reshero-heading span {
+  color: #FCAF47;
+}
+
+/* ── SUBTEXT ── */
+.reshero-sub {
+  font-size: 22px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+  text-align: center;
+  max-width: 1000px;
+  margin-bottom: 36px;
+}
+
+/* ── BUTTONS ── */
+.reshero-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* ✅ FIXED BUTTON CLASS */
+.reshero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FCAF47;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 16px 32px;
+  border-radius: 58px;
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow:
+    0px 20px 25px -5px rgba(121, 89, 0, 0.2),
+    0px 8px 10px -6px rgba(121, 89, 0, 0.2);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.reshero-btn-primary:hover {
+  transform: translateY(-2px);
+  background: #e89e38;
+}
+
+/* ✅ FIXED BUTTON CLASS */
+.reshero-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 16px 32px;
+  border-radius: 58px;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.reshero-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ── DOTS ── */
+.reshero-dots {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  gap: 10px;
+}
+
+.reshero-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.reshero-dot.active {
+  background: #FCAF47;
+  transform: scale(1.3);
+}
+
+/* ================= TABLET ================= */
+@media (max-width: 1024px) {
+  .reshero {
+    min-height: 700px;
+  }
+
+  .reshero-center {
+    margin-top: 120px;
+    transform: scale(1.2);
+  }
+
+  .reshero-heading {
+    font-size: 48px;
+    white-space: normal; /* allow wrapping */
+  }
+
+  .reshero-sub {
+    font-size: 18px;
+  }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  .reshero {
+    height: auto;
+    min-height: 100vh;
+    padding: 60px 0;
+  }
+
+  .reshero-center {
+    margin-top: 80px;
+    transform: scale(1); /* remove zoom */
+    padding: 0 16px;
+  }
+
+  .reshero-tag {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+
+  .reshero-heading {
+    font-size: 32px;
+    line-height: 1.2;
+    white-space: normal; /* VERY IMPORTANT */
+  }
+
+  .reshero-sub {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+
+  /* Buttons stack */
+  .reshero-buttons {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .reshero-btn-primary,
+  .reshero-btn-outline {
+    width: 100%;
+    max-width: 280px;
+    font-size: 16px;
+    padding: 14px 20px;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+@media (max-width: 480px) {
+  .reshero-heading {
+    font-size: 26px;
+  }
+
+  .reshero-sub {
+    font-size: 15px;
+  }
+
+  .reshero-center {
+    margin-top: 60px;
+  }
+}

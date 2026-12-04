@@ -1,0 +1,250 @@
+/* ===== FONT ===== */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  width: 100%;
+  height: 82px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.navbar-left {
+  margin-left: -50px;   /* 🔥 move logo left */
+}
+
+/* ===== CONTAINER ===== */
+.nav-container {
+  width: 100%;
+  padding-left: 40px;   /* 🔥 reduced from 80px */
+  padding-right: 80px;  /* keep right same */
+
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+/* ===== LOGO ===== */
+.logo {
+  height: 82px;
+  object-fit: contain;
+  width: 320px;
+}
+
+/* ===== NAV LINKS ===== */
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+  
+}
+
+/* TEXT STYLE */
+.navbar-links li {
+  font-size: 20px;
+  font-weight: 900;
+}
+
+/* LINK */
+.navbar-links a,
+.dropdown-trigger {
+  text-decoration: none;
+  color: #1f2937;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 800;
+}
+
+/* HOVER */
+.navbar-links a:hover,
+.dropdown-trigger:hover {
+  color: #f4a825;
+  font-weight: 800;
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown-parent {
+  position: relative;
+}
+
+/* ARROW */
+.arrow {
+  font-size: 10px;
+  margin-left: 5px;
+}
+
+/* DROPDOWN BOX */
+.dropdown-menu {
+  position: absolute;
+  top: 120%;
+  left: 0;
+
+  width: 240px;
+  padding: 16px;
+
+  background: #ffffff;
+  border-radius: 10px;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+
+  transition: 0.3s ease;
+}
+
+/* SHOW DROPDOWN */
+.dropdown-menu.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* DROPDOWN LINKS */
+.dropdown-menu a {
+  font-size: 15px;
+  color: #333;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.dropdown-menu a:hover {
+  background: #f4a825;
+  color: white;
+}
+
+.dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* SVG ARROW */
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ===== HAMBURGER ===== */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 24px;
+  height: 3px;
+  background: #000;
+  transition: 0.3s;
+}
+
+/* ANIMATION */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translateY(8px);
+}
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-8px);
+}
+
+/* ========================================================= */
+/* ================= MOBILE ================================ */
+/* ========================================================= */
+
+@media (max-width: 768px) {
+
+  .nav-container {
+    padding: 0 20px;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .navbar-links {
+    position: fixed;
+    top: 82px;
+    left: 0;
+
+    width: 100%;
+    height: calc(100vh - 82px);
+
+    background: #fff;
+
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+
+    gap: 18px;
+
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+
+    transition: 0.3s;
+
+    overflow-y: auto;
+  }
+
+  .navbar-links.open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .navbar-links li {
+    width: 100%;
+  }
+
+  .navbar-links a {
+    display: block;
+    width: 100%;
+    font-size: 16px;
+  }
+
+  /* MOBILE DROPDOWN */
+  .dropdown-menu {
+    position: static;
+    width: 100%;
+    background: #f5f5f5;
+    margin-top: 10px;
+    border-radius: 8px;
+
+    display: none;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .dropdown-menu.show {
+    display: flex;
+  }
+
+  .dropdown-menu a {
+    padding: 10px;
+  }
+}

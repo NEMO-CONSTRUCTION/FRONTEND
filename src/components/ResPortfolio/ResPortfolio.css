@@ -1,0 +1,171 @@
+/* ================= SECTION ================= */
+.resportfolio {
+  width: 100%;
+  padding: 80px 0;
+  text-align: center;
+}
+
+/* ================= TITLE ================= */
+.resportfolio__title {
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 50px;
+  color: #001C37;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ================= SLIDER ================= */
+.resportfolio__slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ================= TRACK ================= */
+.resportfolio__track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: resPortfolioScroll 20s linear infinite;
+}
+
+/* PAUSE ON HOVER */
+.resportfolio__slider:hover .resportfolio__track {
+  animation-play-state: paused;
+}
+
+/* ================= CARD ================= */
+.resportfolio__card {
+  flex: 0 0 auto;
+  width: 300px;
+  height: 350px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* HOVER */
+.resportfolio__card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* ================= IMAGE ================= */
+.resportfolio__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  transition: transform 0.6s ease;
+}
+
+/* IMAGE ZOOM */
+.resportfolio__card:hover .resportfolio__image {
+  transform: scale(1.1);
+}
+
+/* OVERLAY */
+.resportfolio__card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.3),
+    rgba(0,0,0,0)
+  );
+
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.resportfolio__card:hover::after {
+  opacity: 1;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes resPortfolioScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ================= TABLET ================= */
+@media (max-width: 1024px) {
+  .resportfolio {
+    padding: 60px 0;
+  }
+
+  .resportfolio__title {
+    font-size: 28px;
+    margin-bottom: 40px;
+  }
+
+  .resportfolio__card {
+    width: 250px;
+    height: 300px;
+  }
+
+  .resportfolio__track {
+    gap: 16px;
+    animation: resPortfolioScroll 25s linear infinite;
+  }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  .resportfolio {
+    padding: 50px 0;
+  }
+
+  .resportfolio__title {
+    font-size: 22px;
+    margin-bottom: 30px;
+  }
+
+  .resportfolio__card {
+    width: 220px;
+    height: 260px;
+  }
+
+  .resportfolio__track {
+    gap: 12px;
+    animation: resPortfolioScroll 30s linear infinite;
+  }
+
+  .resportfolio__card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .resportfolio__card:hover .resportfolio__image {
+    transform: none;
+  }
+}
+
+/* ================= SMALL MOBILE ================= */
+@media (max-width: 480px) {
+  .resportfolio {
+    padding: 40px 0;
+  }
+
+  .resportfolio__title {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .resportfolio__card {
+    width: 180px;
+    height: 220px;
+  }
+
+  .resportfolio__track {
+    gap: 10px;
+    animation: resPortfolioScroll 35s linear infinite;
+  }
+}

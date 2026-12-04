@@ -1,0 +1,150 @@
+.process-section {
+  width: 100%;
+  padding: 40px 30px;
+  text-align: center;
+  background: #ffffff;
+  justify-content: center;
+gap: 60px;
+}
+
+/* TITLE */
+.process-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 80px;
+}
+
+/* GRID */
+.process-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+/* CARD */
+.process-card {
+  width: 220px;
+  text-align: center;
+}
+
+/* ICON */
+.process-icon {
+  width: 70px;
+  height: 70px;
+  background: #f5a623;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 26px;
+  margin: 0 auto 20px;
+
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* TITLE */
+.process-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* TEXT */
+.process-card p {
+  font-size: 14px;
+  color: #000;
+  font-weight: 500px;
+}
+/* ========================================================= */
+/* ================= RESPONSIVE ============================= */
+/* ========================================================= */
+
+/* 🔵 TABLET (1024px and below) */
+@media (max-width: 1024px) {
+
+  .process-title {
+    font-size: 30px;
+    margin-bottom: 60px;
+  }
+
+  .process-wrapper {
+    gap: 40px;
+  }
+
+  .process-card {
+    width: 180px;
+  }
+
+  .process-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 22px;
+  }
+}
+
+/* 🟢 MOBILE (768px and below) */
+@media (max-width: 768px) {
+
+  .process-section {
+    padding: 30px 20px;
+  }
+
+  .process-title {
+    font-size: 26px;
+    margin-bottom: 40px;
+  }
+
+  .process-wrapper {
+    flex-direction: column;   /* 🔥 stack cards */
+    align-items: center;
+    gap: 30px;
+  }
+
+  .process-card {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .process-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 20px;
+  }
+
+  .process-card h3 {
+    font-size: 16px;
+  }
+
+  .process-card p {
+    font-size: 13px;
+  }
+}
+
+/* 🔴 SMALL MOBILE (480px and below) */
+@media (max-width: 480px) {
+
+  .process-title {
+    font-size: 22px;
+  }
+
+  .process-card {
+    max-width: 240px;
+  }
+
+  .process-icon {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+
+  .process-card h3 {
+    font-size: 15px;
+  }
+
+  .process-card p {
+    font-size: 12px;
+  }
+}
